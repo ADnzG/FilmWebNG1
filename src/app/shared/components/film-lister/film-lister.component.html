@@ -1,0 +1,19 @@
+<p>film-lister works!</p>
+<div class="film-list-container">
+  <h2>🎞️ Available Films</h2>
+
+  <div *ngIf="isLoading" class="loading">
+    <p>Loading film listings...</p>
+  </div>
+
+  <div *ngIf="!isLoading && filmListings.length === 0" class="no-films">
+    <p>No films available.</p>
+  </div>
+
+  <div class="film-list-grid" *ngIf="!isLoading && filmListings.length > 0">
+    <app-film-listing-item
+      *ngFor="let film of filmListings"
+      [film]="film">
+    </app-film-listing-item>
+  </div>
+</div>

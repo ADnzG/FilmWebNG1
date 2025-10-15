@@ -1,0 +1,51 @@
+/* 🌌 Layout wrapper — sidebar + main content */
+.app-container {
+  display: flex;                /* puts sidebar + main content side by side */
+  min-height: 100vh;            /* make it stretch full screen height */
+  background-color: #121212;    /* dark background */
+  color: #f5f5f5;               /* light text */
+}
+
+/* 🎬 Sidebar styles */
+.sidebar {
+  width: 240px;                 /* fixed sidebar width */
+  background-color: #1f1f1f;    /* dark gray background */
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;       /* stack items vertically */
+  gap: 1rem;                    /* space between items */
+  border-right: 1px solid #333; /* subtle separator line */
+  position: sticky;             /* stays fixed while scrolling */
+  top: 0;
+}
+
+/* 🧭 Sidebar links */
+.sidebar a {
+  color: #ddd;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 0.75rem;
+  border-radius: 5px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background-color: #333;
+  color: #ffd700;               /* gold highlight */
+}
+
+/* 🎥 Main content area */
+.main-content {
+  flex: 1;                      /* take up remaining horizontal space */
+  padding: 2rem;
+  overflow-y: auto;             /* scroll main area if needed */
+}
+
+/* 🧢 Optional header inside main content */
+.main-header {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: #ffd700;
+}
