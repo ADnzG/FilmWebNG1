@@ -8,12 +8,11 @@ import { FilmListingDTO } from '../../models/filmListing.dto'; // Adjust path
 import { FilmListingItemComponent } from '../film-listing-item/film-listing-item.component'; // Adjust path
 
 @Component({
-  selector: 'app-genre-search',
-  standalone: true,
-  templateUrl: './genre-search.component.html',
-  styleUrls: ['./genre-search.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, ReactiveFormsModule, FilmListingItemComponent], // Include ReactiveFormsModule
+    selector: 'app-genre-search',
+    templateUrl: './genre-search.component.html',
+    styleUrls: ['./genre-search.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [CommonModule, ReactiveFormsModule, FilmListingItemComponent]
 })
 export class GenreSearchComponent implements OnInit {
   searchForm!: FormGroup;

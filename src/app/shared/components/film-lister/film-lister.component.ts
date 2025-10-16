@@ -5,12 +5,11 @@ import { CommonModule } from '@angular/common';
 import { FilmListingItemComponent } from '../film-listing-item/film-listing-item.component';
 import { Observable } from 'rxjs';
 @Component({
-  selector: 'app-film-list',
-  standalone: true,
-  templateUrl: './film-lister.component.html',
-  styleUrls: ['./film-lister.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule,FilmListingItemComponent],
+    selector: 'app-film-list',
+    templateUrl: './film-lister.component.html',
+    styleUrls: ['./film-lister.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [CommonModule, FilmListingItemComponent]
 })
 export class FilmListComponent implements OnInit {
   filmListings: FilmListingDTO[] = [];

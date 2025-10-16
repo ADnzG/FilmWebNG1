@@ -9,12 +9,11 @@ import { FilmDirectorDTO } from '../../models/filmDirector.dto';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-add-film',
-  standalone: true,
-  templateUrl: './add-film.component.html',
-  styleUrls: ['./add-film.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Default,
-  imports: [CommonModule, ReactiveFormsModule],
+    selector: 'app-add-film',
+    templateUrl: './add-film.component.html',
+    styleUrls: ['./add-film.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Default,
+    imports: [CommonModule, ReactiveFormsModule]
 })
 export class AddFilmComponent implements OnInit {
   filmForm!: FormGroup;

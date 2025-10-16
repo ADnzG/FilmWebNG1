@@ -6,13 +6,11 @@ import { FilmDirectorDTO } from '../../models/filmDirector.dto';
 import { FilmService } from '../../services/filmListing.service';
 
 @Component({
-  selector: 'app-directors-list',
-  standalone: true,
-  templateUrl: './director-list.component.html',
-  styleUrls: ['./director-list.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule],
-  // You might create a director-item component later, but for now, we'll list them directly
+    selector: 'app-directors-list',
+    templateUrl: './director-list.component.html',
+    styleUrls: ['./director-list.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [CommonModule]
 })
 export class DirectorsListComponent implements OnInit {
   directors$!: Observable<FilmDirectorDTO[]>;

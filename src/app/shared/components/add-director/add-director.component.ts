@@ -6,12 +6,11 @@ import { FilmDirectorPostDTO } from '../../models/filmDriectorPost.dto'; // Adju
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-add-director',
-  standalone: true,
-  templateUrl: './add-director.component.html',
-  styleUrls: ['./add-director.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Default, // OnPush is fine, but Default is simpler for forms
-  imports: [CommonModule, ReactiveFormsModule],
+    selector: 'app-add-director',
+    templateUrl: './add-director.component.html',
+    styleUrls: ['./add-director.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Default, // OnPush is fine, but Default is simpler for forms
+    imports: [CommonModule, ReactiveFormsModule]
 })
 export class AddDirectorComponent implements OnInit {
   directorForm!: FormGroup;
