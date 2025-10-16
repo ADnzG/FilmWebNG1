@@ -5,16 +5,17 @@
 
   <div class="app-container">
   <aside class="sidebar">
-    <a href="#" class="active">🎞️ Films</a>
-    <a href="#">⭐ Top Rated By Genre</a>
-    <a href="#">😎Directors</a>
-    <a href="#">--Add Film</a>
-    <a href="#">--Add Director</a>
+    <a routerLink="/films" routerLinkActive="active">🎞️ Films</a>
+    <a routerLink="/top-rated-by-genre" routerLinkActive="active">() Top Rated By Genre</a>
+    <a routerLink="/directors" routerLinkActive="active">😎Directors</a>
+    <a routerLink="/add-film" routerLinkActive="active">--Add Film</a>
+    <a routerLink="/add-director" routerLinkActive="active">--Add Director</a>
   </aside>
 
   <main class="main-content">
     <h2 class="main-header">Available Films</h2>
-    <app-film-list></app-film-list>
+    <!-- <app-film-list></app-film-list> -->
+     <router-outlet></router-outlet>
   </main>
 </div>
 

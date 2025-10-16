@@ -1,5 +1,5 @@
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
-import { FilmListingDTO } from '../../../filmListing.dto';
+import { FilmListingDTO } from '../../models/filmListing.dto';
 
 @Component({
   selector: 'app-film-listing-item',
@@ -13,6 +13,6 @@ export class FilmListingItemComponent {
 
   get ratingStars(): string {
 
-    return String(this.film.Rating) || 'No rating';
+    return String(this.film.rating) || 'No rating';
   }
 }

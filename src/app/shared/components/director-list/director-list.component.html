@@ -1,0 +1,31 @@
+<p>director-list works!</p>
+<div class="directors-list-container">
+  <h2>😎 Film Directors</h2>
+
+  <ng-container *ngIf="directors$ | async as directors; else loadingBlock">
+
+    <div *ngIf="loadingError" class="error-message">
+      {{ loadingError }}
+    </div>
+
+    <div *ngIf="directors.length === 0 && !loadingError" class="no-directors">
+      <p>No directors found.</p>
+    </div>
+
+    <div class="director-list-grid" *ngIf="directors.length > 0">
+      
+      <div *ngFor="let director of directors; trackBy: trackByDirectorId" class="director-card">
+        <h3>{{ director.firstName }} {{ director.lastName }}</h3>
+        <p>Born: {{ director.dateOfBirth }}</p>
+        <p>Avg. Rating: {{ director.averageRating | number:'1.1-1' }}</p>
+      </div>
+
+    </div>
+  </ng-container>
+
+  <ng-template #loadingBlock>
+    <div *ngIf="!loadingError" class="loading">
+      <p>Loading directors...</p>
+    </div>
+  </ng-template>
+</div>

@@ -1,18 +1,18 @@
 <div class="film-card">
   <div class="film-header">
-    <h3>{{ film.Name }}</h3>
-    <span class="genre">{{ film.Genre }}</span>
+    <h3>{{ film.name }}</h3>
+    <span class="genre">{{ film.genre }}</span>
   </div>
 
-  <p class="description">{{ film.Description }}</p>
+  <p class="description">{{ film.description }}</p>
 
   <div class="meta">
-    <span>⏱️ {{ film.DurationMinutes }} mins </span> <br>
+    <span>⏱️ {{ film.durationMinutes }} mins </span> <br>
     <span class="rating">score: {{ ratingStars }}</span>
   </div>
 
   <div class="footer">
-    <span class="price">\${{ film.Price }}</span>
+    <span class="price">\${{ film.price }}</span>
     <button class="buy-btn">Buy</button>
   </div>
 </div>

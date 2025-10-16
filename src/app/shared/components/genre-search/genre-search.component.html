@@ -1,0 +1,42 @@
+<p>genre-search works!</p>
+<div class="genre-search-container">
+  <h2>⭐ Search Top Rated Films By Genre</h2>
+
+  <form [formGroup]="searchForm" (ngSubmit)="onSubmit()" class="search-form">
+    <input
+      type="text"
+      formControlName="genre"
+      placeholder="e.g., Action, Sci-Fi, Comedy"
+      class="genre-input"
+    />
+    <button type="submit" [disabled]="searchForm.invalid" class="search-button">
+      Search
+    </button>
+  </form>
+  
+  <div *ngIf="searchError" class="error-message">
+    <p>{{ searchError }}</p>
+  </div>
+
+  <ng-container *ngIf="filmsByGenre$ | async as filmListings; else loadingState">
+    
+    <div *ngIf="filmListings.length === 0" class="no-films">
+      <p>No films found for this genre.</p>
+    </div>
+
+    <div class="film-list-grid" *ngIf="filmListings.length > 0">
+      <app-film-listing-item
+        *ngFor="let film of filmListings"
+        [film]="film">
+      </app-film-listing-item>
+    </div>
+    
+  </ng-container>
+
+  <ng-template #loadingState>
+    <div *ngIf="searchForm.dirty && !searchError" class="loading">
+      <p>Searching for films...</p>
+    </div>
+  </ng-template>
+  
+</div>

@@ -1,0 +1,65 @@
+<p>add-film works!</p>
+<div class="add-film-container">
+  <h2>-- Add New Film</h2>
+
+  <form [formGroup]="filmForm" (ngSubmit)="onSubmit()" class="film-form">
+    
+    <div class="form-group">
+      <label for="name">Name</label>
+      <input id="name" type="text" formControlName="name" required>
+    </div>
+
+    <div class="form-group">
+      <label for="genre">Genre</label>
+      <input id="genre" type="text" formControlName="genre" required>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea id="description" formControlName="description" required rows="3"></textarea>
+    </div>
+    
+    <div class="form-group">
+      <label for="durationMinutes">Duration (Minutes)</label>
+      <input id="durationMinutes" type="number" formControlName="durationMinutes" required> 
+    </div>
+    
+    <div class="form-group">
+      <label for="price">Price ($)</label>
+      <input id="price" type="number" formControlName="price" required step="0.01">
+    </div>
+
+    <div class="form-group">
+      <label for="rating">Rating (0-10)</label>
+      <input id="rating" type="number" formControlName="rating" required min="0" max="10">
+    </div>
+
+    <div class="form-group">
+      <label for="directorId">Director</label>
+      <select id="directorId" formControlName="directorId" required>
+        <option [ngValue]="null" disabled>-- Select a Director --</option>
+
+        <ng-container *ngIf="directors$ | async as directors">
+          <option *ngFor="let director of directors" [ngValue]="director.filmDirectorId">
+            {{ director.firstName }} {{ director.lastName }}
+          </option>
+        </ng-container>
+
+      </select>
+      <div *ngIf="filmForm.get('directorId')?.hasError('required') && filmForm.get('directorId')?.touched" class="error-message">
+        Director is required.
+      </div>
+    </div>
+    
+    <div *ngIf="submitSuccess" class="success-message">
+      ✅ Film added successfully!
+    </div>
+    <div *ngIf="submitError" class="error-message">
+      ❌ Failed to add film.
+    </div>
+
+    <button type="submit" [disabled]="filmForm.invalid || isSubmitting" class="submit-btn">
+      {{ isSubmitting ? 'Adding...' : 'Add Film' }}
+    </button>
+  </form>
+</div>

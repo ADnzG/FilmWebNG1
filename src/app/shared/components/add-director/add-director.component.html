@@ -1,0 +1,42 @@
+<p>add-director works!</p>
+<div class="add-director-container">
+  <h2>-- Add New Director</h2>
+
+  <form [formGroup]="directorForm" (ngSubmit)="onSubmit()" class="director-form">
+    
+    <div class="form-group">
+      <label for="firstName">First Name</label>
+      <input id="firstName" type="text" formControlName="firstName" required>
+      <div *ngIf="directorForm.get('firstName')?.invalid && (directorForm.get('firstName')?.dirty || directorForm.get('firstName')?.touched)" class="error-message">
+        First Name is required.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="lastName">Last Name</label>
+      <input id="lastName" type="text" formControlName="lastName" required>
+      <div *ngIf="directorForm.get('lastName')?.invalid && (directorForm.get('lastName')?.dirty || directorForm.get('lastName')?.touched)" class="error-message">
+        Last Name is required.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="dateOfBirth">Date of Birth</label>
+      <input id="dateOfBirth" type="date" formControlName="dateOfBirth" required>
+      <div *ngIf="directorForm.get('dateOfBirth')?.invalid && (directorForm.get('dateOfBirth')?.dirty || directorForm.get('dateOfBirth')?.touched)" class="error-message">
+        Date of Birth is required.
+      </div>
+    </div>
+
+    <div *ngIf="submitSuccess" class="success-message">
+      ✅ Director added successfully!
+    </div>
+    <div *ngIf="submitError" class="error-message">
+      ❌ Failed to add director. Please check the server status.
+    </div>
+
+    <button type="submit" [disabled]="directorForm.invalid || isSubmitting" class="submit-btn">
+      {{ isSubmitting ? 'Adding...' : 'Add Director' }}
+    </button>
+  </form>
+</div>
