@@ -2,7 +2,7 @@ import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Observable, EMPTY, catchError, map } from 'rxjs';
-
+import { AutoCompleteModule } from 'primeng/autocomplete';
 import { FilmService } from '../../services/filmListing.service'; 
 import { FilmListingPostDTO } from '../../models/filmListingPost.dto';
 import { FilmDirectorDTO } from '../../models/filmDirector.dto';
@@ -11,9 +11,9 @@ import { Router } from '@angular/router';
 @Component({
     selector: 'app-add-film',
     templateUrl: './add-film.component.html',
-    styleUrls: ['./add-film.component.scss'],
+    styleUrls: ['./add-film.component.css'],
     changeDetection: ChangeDetectionStrategy.Default,
-    imports: [CommonModule, ReactiveFormsModule]
+    imports: [CommonModule, ReactiveFormsModule, AutoCompleteModule]
 })
 export class AddFilmComponent implements OnInit {
   filmForm!: FormGroup;
@@ -21,6 +21,14 @@ export class AddFilmComponent implements OnInit {
   isSubmitting = false;
   submitSuccess = false;
   submitError = false;
+
+  private allGenres: string[] = [
+    'Action', 'Adventure', 'Comedy', 'Drama', 'Horror', 
+    'Sci-Fi', 'Thriller', 'Romance', 'Fantasy', 'Documentary', 
+    'Animation', 'Crime', 'Mystery', 'War', 'Western'
+  ];
+
+  filteredGenres: string[] = [];
 
   constructor(
     private fb: FormBuilder,
@@ -48,6 +56,15 @@ export class AddFilmComponent implements OnInit {
         return EMPTY; 
       })
     );
+  }
+
+  filterGenre(event: any): void {
+    const query = event.query.toLowerCase();
+    console.log('Autocomplete triggered with query:', query);
+    this.filteredGenres = this.allGenres.filter(genre => 
+      genre.toLowerCase().startsWith(query)
+    );
+    console.log('Autocomplete finished with filtered:', this.filteredGenres);
   }
 
   onSubmit(): void {

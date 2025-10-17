@@ -3,16 +3,17 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Observable, EMPTY, catchError, startWith, switchMap } from 'rxjs';
 
-import { FilmService } from '../../services/filmListing.service'; // Adjust path
-import { FilmListingDTO } from '../../models/filmListing.dto'; // Adjust path
-import { FilmListingItemComponent } from '../film-listing-item/film-listing-item.component'; // Adjust path
+import { FilmService } from '../../services/filmListing.service'; 
+import { FilmListingDTO } from '../../models/filmListing.dto'; 
+import { FilmListingItemComponent } from '../film-listing-item/film-listing-item.component'; 
+import { AutoCompleteModule } from 'primeng/autocomplete';
 
 @Component({
     selector: 'app-genre-search',
     templateUrl: './genre-search.component.html',
-    styleUrls: ['./genre-search.component.scss'],
+    styleUrls: ['./genre-search.component.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [CommonModule, ReactiveFormsModule, FilmListingItemComponent]
+    imports: [CommonModule, ReactiveFormsModule, FilmListingItemComponent,AutoCompleteModule]
 })
 export class GenreSearchComponent implements OnInit {
   searchForm!: FormGroup;
@@ -21,6 +22,14 @@ export class GenreSearchComponent implements OnInit {
   
   // Use a property to hold any errors
   searchError: string | null = null; 
+  private allGenres: string[] = [
+    'Action', 'Adventure', 'Comedy', 'Drama', 'Horror', 
+    'Sci-Fi', 'Thriller', 'Romance', 'Fantasy', 'Documentary', 
+    'Animation', 'Crime', 'Mystery', 'War', 'Western'
+  ];
+
+  filteredGenres: string[] = [];
+
 
   constructor(private fb: FormBuilder, private filmService: FilmService) {
     console.log("GenreSearchComponent: constructor called");
@@ -57,5 +66,13 @@ export class GenreSearchComponent implements OnInit {
         })
       );
     }
+  }
+  filterGenre(event: any): void {
+    const query = event.query.toLowerCase();
+    console.log('Autocomplete triggered with query:', query);
+    this.filteredGenres = this.allGenres.filter(genre => 
+      genre.toLowerCase().startsWith(query)
+    );
+    console.log('Autocomplete finished with filtered:', this.filteredGenres);
   }
 }

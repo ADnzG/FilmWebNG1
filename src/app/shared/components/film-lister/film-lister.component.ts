@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 @Component({
     selector: 'app-film-list',
     templateUrl: './film-lister.component.html',
-    styleUrls: ['./film-lister.component.scss'],
+    styleUrls: ['./film-lister.component.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [CommonModule, FilmListingItemComponent]
 })

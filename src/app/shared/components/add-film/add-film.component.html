@@ -10,9 +10,16 @@
     </div>
 
     <div class="form-group">
-      <label for="genre">Genre</label>
-      <input id="genre" type="text" formControlName="genre" required>
-    </div>
+  <label for="genre">Genre</label>
+  
+  <p-autoComplete id="genre" name="genre" formControlName="genre" (completeMethod)="filterGenre($event)"
+    [forceSelection]="true" [suggestions]="filteredGenres" placeholder="Start typing a genre..." required>
+  </p-autoComplete>
+  
+  <div *ngIf="filmForm.get('genre')?.invalid && filmForm.get('genre')?.touched" class="error-message">
+    Genre is required.
+  </div>
+</div>
 
     <div class="form-group">
       <label for="description">Description</label>

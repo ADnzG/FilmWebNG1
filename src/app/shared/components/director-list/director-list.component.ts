@@ -8,7 +8,7 @@ import { FilmService } from '../../services/filmListing.service';
 @Component({
     selector: 'app-directors-list',
     templateUrl: './director-list.component.html',
-    styleUrls: ['./director-list.component.scss'],
+    styleUrls: ['./director-list.component.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [CommonModule]
 })

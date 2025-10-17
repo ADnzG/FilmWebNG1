@@ -5,7 +5,7 @@ import { FilmListingDTO } from '../../models/filmListing.dto';
   selector: 'app-film-listing-item',
   standalone: true,
   templateUrl: './film-listing-item.component.html',
-  styleUrls: ['./film-listing-item.component.scss'],
+  styleUrls: ['./film-listing-item.component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class FilmListingItemComponent {

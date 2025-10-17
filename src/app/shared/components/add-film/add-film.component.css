@@ -1,0 +1,23 @@
+p-autocomplete-list {
+  max-height: 200px;
+  overflow-y: scroll;
+/*  z-index: 1000;*/  
+ background: aliceblue;
+ color: black;
+}
+
+.p-autocomplete-panel {
+    /* Set a standard white background for visibility */
+    background-color: #ffffff; 
+    
+    /* Ensure a high z-index to float above other elements (from previous step) */
+    z-index: 1100; 
+    
+    /* Add a subtle shadow to visually separate it from the form */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+}
+
+/* 2. Optional: Ensure the text color is dark if the input text color is also dark */
+.p-autocomplete-panel .p-autocomplete-items .p-autocomplete-item {
+    color: #333333; /* Dark gray text color */
+}

@@ -3,12 +3,9 @@
   <h2>⭐ Search Top Rated Films By Genre</h2>
 
   <form [formGroup]="searchForm" (ngSubmit)="onSubmit()" class="search-form">
-    <input
-      type="text"
-      formControlName="genre"
-      placeholder="e.g., Action, Sci-Fi, Comedy"
-      class="genre-input"
-    />
+    <p-autoComplete id="genre" name="genre" formControlName="genre" (completeMethod)="filterGenre($event)"
+    [forceSelection]="true" [suggestions]="filteredGenres" placeholder="Start typing a genre..." required>
+  </p-autoComplete>
     <button type="submit" [disabled]="searchForm.invalid" class="search-button">
       Search
     </button>

@@ -1,14 +1,14 @@
 import { Component, ChangeDetectionStrategy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { FilmService } from '../../services/filmListing.service'; // Use your existing service
-import { FilmDirectorPostDTO } from '../../models/filmDriectorPost.dto'; // Adjust path as needed
+import { FilmService } from '../../services/filmListing.service'; 
+import { FilmDirectorPostDTO } from '../../models/filmDriectorPost.dto'; 
 import { Router } from '@angular/router';
 
 @Component({
     selector: 'app-add-director',
     templateUrl: './add-director.component.html',
-    styleUrls: ['./add-director.component.scss'],
+    styleUrls: ['./add-director.component.css'],
     changeDetection: ChangeDetectionStrategy.Default, // OnPush is fine, but Default is simpler for forms
     imports: [CommonModule, ReactiveFormsModule]
 })
@@ -43,13 +43,13 @@ export class AddDirectorComponent implements OnInit {
       return;
     }
 
-    // Extract values and construct the DTO
+    
     const formValues = this.directorForm.value;
     const newDirector: FilmDirectorPostDTO = {
       firstName: formValues.firstName,
       lastName: formValues.lastName,
       dateOfBirth: formValues.dateOfBirth,
-      // The backend default of 0 is fine, but we'll include it for completeness
+      
       averageRating: 0, 
     };
 
@@ -58,7 +58,7 @@ export class AddDirectorComponent implements OnInit {
         this.submitSuccess = true;
         this.isSubmitting = false;
         this.directorForm.reset();
-        // Optional: Navigate away after success
+
         // setTimeout(() => this.router.navigate(['/films']), 2000); 
       },
       error: (err) => {

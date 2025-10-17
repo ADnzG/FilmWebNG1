@@ -1,1 +1,23 @@
 /* You can add global styles to this file, and also import other style files */
+
+
+:root {
+    /* Set the default text color for AutoComplete options */
+    --p-autocomplete-option-color: #333333; /* Use a dark color */
+    
+    /* You might also want to set the background color of the panel */
+    --p-autocomplete-panel-background: #ffffff; 
+--p-autocomplete-option-focus-color: #white;
+    /* And the hover/focus color for better usability */
+    --p-autocomplete-option-hover-background: #f0f0f0; 
+    /* --p-autocomplete-overlay-color: red; */
+    .p-autocomplete-option {
+        background: white;
+    }
+    .p-autocomplete-input{
+        background-color:white;
+        color:black
+    }
+    --p-autocomplete-option-focus-background: gray;
+    --p-autocomplete-invalid-border-color:white;
+}

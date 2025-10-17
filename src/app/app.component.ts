@@ -5,9 +5,9 @@ import { RouterModule } from '@angular/router';
 import { RouterOutlet } from '@angular/router';
 @Component({
     selector: 'app-root',
-    imports: [CommonModule, FilmListComponent, RouterModule, RouterOutlet],
+    imports: [CommonModule, RouterModule, RouterOutlet],
     templateUrl: './app.component.html',
-    styleUrls: ['./app.component.scss']
+    styleUrls: ['./app.component.css']
 })
 export class AppComponent {
   title = 'Film Listings Demo 🎬';
