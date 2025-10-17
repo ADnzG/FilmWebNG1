@@ -10,5 +10,12 @@ import { RouterOutlet } from '@angular/router';
     styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = 'Film Listings Demo 🎬';
+  title = '🎬 Film Listings Demo';
+
+  isSidebarVisible: boolean = true; 
+
+    // 💡 Added method to toggle the visibility
+    toggleSidebar() {
+        this.isSidebarVisible = !this.isSidebarVisible;
+    }
 }

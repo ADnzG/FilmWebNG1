@@ -1,25 +1,40 @@
 <div class="app-main-container">
-  <header>
-    <h1>{{ title }}</h1>
+  <header style="margin: 0;">
+    <div class="title" style="padding-bottom: 5px;">
+      
+      {{ title }}</div>
   </header>
 
   <div class="app-container">
-  <aside class="sidebar">
+
+
+  <aside class="sidebar" [class.sidebar-hidden]="!isSidebarVisible">
+    <button 
+        class="sidebar-toggle-btn" 
+        [class.sidebar-toggle-btn-out]="!isSidebarVisible"
+        (click)="toggleSidebar()"
+        aria-label="Toggle Sidebar"
+    >
+        <!-- Use simple arrows as the button is now smaller -->
+        <span *ngIf="isSidebarVisible">⬅️</span>
+        <span *ngIf="!isSidebarVisible">➡️</span>
+    </button>
+    <div class="sidebar-content">
     <a routerLink="/films" routerLinkActive="active">🎞️ Films</a>
     <a routerLink="/top-rated-by-genre" routerLinkActive="active">() Top Rated By Genre</a>
     <a routerLink="/directors" routerLinkActive="active">😎Directors</a>
     <a routerLink="/add-film" routerLinkActive="active">--Add Film</a>
-    <a routerLink="/add-director" routerLinkActive="active">--Add Director</a>
+    <a routerLink="/add-director" routerLinkActive="active">--Add Director</a></div>
   </aside>
 
   <main class="main-content">
-    <h2 class="main-header">Available Films</h2>
+    
     <!-- <app-film-list></app-film-list> -->
      <router-outlet></router-outlet>
   </main>
 </div>
 
-  <footer>
-    <p>© 2025 Film Listings Angular Demo</p>
+  <footer style="margin:0;">
+    © 2025 Film Listings Angular Demo
   </footer>
 </div>
